@@ -78,7 +78,7 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    .nav-logo span { color: #fdd835; }
+    .nav-logo span { color: #ffcdd2; }
     .nav-links {
       display: flex;
       gap: 1.5rem;
@@ -91,7 +91,7 @@
       color: #ffcdd2;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: #fdd835; }
+    .nav-links a:hover { color: #fff; }
     .nav-toggle {
       display: none;
       flex-direction: column;
@@ -117,7 +117,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: linear-gradient(135deg, #1a0000 0%, #7f0000 30%, #d32f2f 60%, #b71c1c 100%);
+      background: linear-gradient(135deg, #000 0%, #1a0000 25%, #7f0000 50%, #b71c1c 100%);
       color: #fff;
       position: relative;
       overflow: hidden;
@@ -146,9 +146,6 @@
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
       margin-bottom: 0.5rem;
     }
-    .hero h1 span {
-      color: #fdd835;
-    }
     .hero-tagline {
       font-size: 1.1rem;
       font-weight: 700;
@@ -166,14 +163,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(253, 216, 53, 0.3);
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 0.5rem 1.2rem;
       border-radius: 50px;
       font-size: 0.9rem;
       margin-bottom: 2rem;
     }
-    .hero-badge .stars { color: #fdd835; }
+    .hero-badge .stars { color: #fff; }
     .hero-actions {
       display: flex;
       gap: 1rem;
@@ -198,34 +195,34 @@
       letter-spacing: 1px;
     }
     .btn-primary {
-      background: #fdd835;
-      color: #1a0000;
-      box-shadow: 0 4px 15px rgba(253, 216, 53, 0.35);
+      background: #fff;
+      color: #000;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     }
     .btn-primary:hover {
-      background: #ffe082;
+      background: #f5f5f5;
       transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(253, 216, 53, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
     .btn-secondary {
       background: transparent;
       color: #fff;
-      border: 2px solid #ffcdd2;
+      border: 2px solid #fff;
     }
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: #fdd835;
-      color: #fdd835;
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #fff;
+      color: #fff;
     }
     .btn-gold {
-      background: #d32f2f;
+      background: #000;
       color: #fff;
-      box-shadow: 0 4px 15px rgba(211, 47, 47, 0.35);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
     }
     .btn-gold:hover {
-      background: #e53935;
+      background: #1a1a1a;
       transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(211, 47, 47, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     .btn-sm {
       padding: 0.55rem 1.2rem;
@@ -290,7 +287,7 @@
       border-color: #d32f2f;
     }
     .about-highlight .icon { font-size: 2rem; margin-bottom: 0.3rem; }
-    .about-highlight .label { font-size: 0.85rem; font-weight: 700; color: #1a0000; text-transform: uppercase; letter-spacing: 0.5px; }
+    .about-highlight .label { font-size: 0.85rem; font-weight: 700; color: #000; text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* ===== LOCATION & HOURS ===== */
     .location-grid {
@@ -428,7 +425,7 @@
     }
     .reviews-stars {
       font-size: 2.5rem;
-      color: #fdd835;
+      color: #d32f2f;
       letter-spacing: 6px;
     }
     .reviews-rating {
@@ -458,7 +455,7 @@
       border-color: #d32f2f;
     }
     .review-card .stars {
-      color: #fdd835;
+      color: #d32f2f;
       font-size: 1.2rem;
       margin-bottom: 0.5rem;
       letter-spacing: 3px;
@@ -499,7 +496,7 @@
       border-color: #d32f2f;
     }
     .order-row-info { flex: 1; min-width: 0; }
-    .order-row-info h4 { font-family: 'Oswald', sans-serif; font-size: 1rem; color: #1a0000; }
+    .order-row-info h4 { font-family: 'Oswald', sans-serif; font-size: 1rem; color: #000; }
     .order-row-info .price { font-size: 0.85rem; color: #d32f2f; font-weight: 700; }
     .order-row-qty {
       display: flex;
@@ -618,7 +615,7 @@
 
     /* ===== FOOTER ===== */
     footer {
-      background: #1a0000;
+      background: #000;
       color: #ef9a9a;
       text-align: center;
       padding: 2.5rem 0;
@@ -633,7 +630,7 @@
       font-size: 1.5rem;
     }
     footer a { color: #ffcdd2; }
-    footer a:hover { color: #fdd835; }
+    footer a:hover { color: #fff; }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
@@ -706,14 +703,14 @@
     <div class="hero-content">
       <span class="hero-icon">🍕</span>
       <p class="hero-tagline">Authentic Ohio Valley–Style Pizza</p>
-      <h1><span>Mario DiCarlo's</span></h1>
+      <h1>Mario DiCarlo's</h1>
       <p class="hero-location">📍 203 Three Springs Dr, Weirton, WV</p>
       <div class="hero-badge">
         <span class="stars">★★★★★</span>
         <span>4.6 stars · 450+ reviews</span>
       </div>
       <div class="hero-actions">
-        <a href="#order" class="btn btn-primary" style="color:#1a0000;">🛵 Order Online</a>
+        <a href="#order" class="btn btn-primary">🛵 Order Online</a>
         <a href="#menu" class="btn btn-secondary">View Menu</a>
       </div>
     </div>
@@ -901,7 +898,7 @@
           <p><span class="icon">🕐</span> Mon–Sat 11AM–10PM · Closed Sunday</p>
         </div>
         <div class="info-card" style="text-align:center;display:flex;flex-direction:column;justify-content:center;">
-          <p style="font-size:1.2rem;font-weight:700;color:#8b3a1f;margin-bottom:0.5rem;">Order Now!</p>
+          <p style="font-size:1.2rem;font-weight:700;color:#000;margin-bottom:0.5rem;">Order Now!</p>
           <p style="color:#5a3d2f;">Takeout or order online —<br />we can't wait to serve you.</p>
           <a href="#order" class="btn btn-primary" style="margin:1rem auto 0;max-width:240px;">🛵 Order Now</a>
         </div>
