@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mario DiCarlo's Pizza — Weirton, WV</title>
+  <meta name="description" content="Authentic Ohio Valley-style pizza and pepperoni rolls in Weirton, West Virginia. Takeout and online ordering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #2c1810;
+      background: #fdf8f3;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.4rem; }
+    .section-title {
+      text-align: center;
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #c62828, #f57c00);
+      margin: 0.75rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(44, 24, 16, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 0.6rem 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #f5c842;
+    }
+    .nav-logo span { color: #fff; }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .nav-links a {
+      color: #f0e6d8;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #f5c842; }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: #f0e6d8;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1a0e0a 0%, #3e1f15 40%, #6b2f1a 70%, #8b3a1f 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse 600px 300px at 20% 80%, rgba(245, 200, 66, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 400px at 80% 20%, rgba(198, 40, 40, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 2rem;
+    }
+    .hero-icon {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(245, 200, 66, 0.3));
+    }
+    .hero h1 {
+      color: #f5c842;
+      text-shadow: 0 2px 16px rgba(245, 200, 66, 0.2);
+      margin-bottom: 0.5rem;
+    }
+    .hero-tagline {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e0cbb8;
+      margin-bottom: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .hero-location {
+      font-size: 1rem;
+      color: #c9a88e;
+      margin-bottom: 2rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(245, 200, 66, 0.3);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .hero-badge .stars { color: #f5c842; }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #c62828, #e53935);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(198, 40, 40, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(198, 40, 40, 0.45);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #f0e6d8;
+      border: 2px solid rgba(245, 200, 66, 0.5);
+    }
+    .btn-secondary:hover {
+      background: rgba(245, 200, 66, 0.1);
+      border-color: #f5c842;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c842, #e6a800);
+      color: #2c1810;
+      box-shadow: 0 4px 15px rgba(245, 200, 66, 0.35);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(245, 200, 66, 0.45);
+    }
+    .btn-sm {
+      padding: 0.55rem 1.2rem;
+      font-size: 0.85rem;
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 5rem 0; }
+    section:nth-child(even) { background: #fff; }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-image {
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 320px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .about-image img:hover {
+      transform: scale(1.03);
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      color: #5a3d2f;
+      margin-bottom: 1rem;
+    }
+    .about-text strong { color: #c62828; }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .about-highlight {
+      background: #fef9f0;
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+      border: 1px solid #f0e0d0;
+    }
+    .about-highlight .icon { font-size: 2rem; margin-bottom: 0.3rem; }
+    .about-highlight .label { font-size: 0.85rem; font-weight: 600; color: #5a3d2f; }
+
+    /* ===== LOCATION & HOURS ===== */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .info-card {
+      background: #fdf8f3;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid #f0e0d0;
+      height: 100%;
+    }
+    .info-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: #8b3a1f;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .info-card .address {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #2c1810;
+    }
+    .info-card .address a {
+      color: #c62828;
+      text-decoration: underline;
+    }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table td {
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed #e8d5c5;
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+    }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .closed { color: #c62828; }
+
+    .map-placeholder {
+      background: #e8e0d8;
+      border-radius: 16px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #5a3d2f;
+      border: 1px solid #d8c8b8;
+      overflow: hidden;
+    }
+    .map-placeholder iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      border: none;
+    }
+
+    /* ===== MENU ===== */
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .menu-tab {
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      border: 2px solid #d8c8b8;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      color: #5a3d2f;
+    }
+    .menu-tab.active, .menu-tab:hover {
+      background: #c62828;
+      border-color: #c62828;
+      color: #fff;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .menu-item {
+      background: #fdf8f3;
+      border: 1px solid #f0e0d0;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .menu-item:hover {
+      border-color: #f5c842;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .menu-item-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #2c1810;
+      margin-bottom: 0.2rem;
+    }
+    .menu-item-info .desc {
+      font-size: 0.85rem;
+      color: #8a6b58;
+    }
+    .menu-item-price {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #c62828;
+      white-space: nowrap;
+    }
+
+    /* ===== REVIEWS ===== */
+    .reviews-summary {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .reviews-stars {
+      font-size: 2.5rem;
+      color: #f5c842;
+      letter-spacing: 4px;
+    }
+    .reviews-rating {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2c1810;
+    }
+    .reviews-count {
+      font-size: 1rem;
+      color: #8a6b58;
+    }
+    .reviews-carousel {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: #fdf8f3;
+      border: 1px solid #f0e0d0;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .review-card .stars {
+      color: #f5c842;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .review-card blockquote {
+      font-style: italic;
+      color: #5a3d2f;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .review-card .author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #8a6b58;
+    }
+
+    /* ===== ORDERING ===== */
+    .ordering-area {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .order-items { display: flex; flex-direction: column; gap: 0.8rem; }
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fdf8f3;
+      border: 1px solid #f0e0d0;
+      border-radius: 10px;
+      padding: 0.8rem 1.2rem;
+      gap: 0.5rem;
+    }
+    .order-row-info { flex: 1; min-width: 0; }
+    .order-row-info h4 { font-family: 'Playfair Display', serif; font-size: 1rem; }
+    .order-row-info .price { font-size: 0.85rem; color: #8a6b58; }
+    .order-row-qty {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .order-row-qty button {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid #d8c8b8;
+      background: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      color: #2c1810;
+    }
+    .order-row-qty button:hover { background: #f5c842; border-color: #f5c842; }
+    .order-row-qty .qty {
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .order-row-total {
+      font-weight: 700;
+      min-width: 60px;
+      text-align: right;
+      color: #c62828;
+    }
+
+    .order-summary {
+      background: #fff;
+      border: 2px solid #f0e0d0;
+      border-radius: 16px;
+      padding: 1.8rem;
+      position: sticky;
+      top: 80px;
+    }
+    .order-summary h3 { margin-bottom: 1rem; color: #8b3a1f; }
+    .order-summary-items { margin-bottom: 1rem; }
+    .order-summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed #f0e0d0;
+    }
+    .order-summary-item:last-child { border-bottom: none; }
+    .order-total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding-top: 0.8rem;
+      border-top: 2px solid #2c1810;
+      margin-top: 0.5rem;
+      color: #2c1810;
+    }
+    .order-empty {
+      text-align: center;
+      color: #8a6b58;
+      padding: 1rem 0;
+      font-style: italic;
+    }
+    .order-summary .btn { width: 100%; justify-content: center; margin-top: 0.5rem; }
+
+    .order-confirmation {
+      display: none;
+      text-align: center;
+      padding: 1.5rem;
+      background: #e8f5e9;
+      border: 2px solid #4caf50;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+    .order-confirmation.show { display: block; }
+    .order-confirmation .check {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .order-confirmation h4 { color: #2e7d32; margin-bottom: 0.3rem; }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .contact-info p {
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .contact-info .icon { font-size: 1.3rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #2c1810;
+      color: #c9a88e;
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+    }
+    footer .social {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 0.8rem;
+      font-size: 1.5rem;
+    }
+    footer a { color: #f0e6d8; }
+    footer a:hover { color: #f5c842; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(44, 24, 16, 0.98);
+        flex-direction: column;
+        padding: 1rem 0;
+        gap: 0;
+        text-align: center;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        padding: 0.8rem 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+      }
+      .nav-toggle { display: flex; }
+
+      .about-grid,
+      .location-grid,
+      .ordering-area,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-highlights { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+      .about-highlight { padding: 0.8rem; }
+      .about-highlight .icon { font-size: 1.5rem; }
+
+      .reviews-carousel { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+
+      .hero-tagline { font-size: 0.9rem; letter-spacing: 2px; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 300px; justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 3rem 0; }
+      .container { padding: 0 16px; }
+      .about-highlights { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <div class="container">
+      <a href="#hero" class="nav-logo">Mario <span>DiCarlo's</span> 🍕</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#location">Location &amp; Hours</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#order">Order Online</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <span class="hero-icon">🍕</span>
+      <p class="hero-tagline">Authentic Ohio Valley–Style Pizza</p>
+      <h1>Mario DiCarlo's</h1>
+      <p class="hero-location">📍 203 Three Springs Dr, Weirton, WV</p>
+      <div class="hero-badge">
+        <span class="stars">★★★★★</span>
+        <span>4.6 stars · 450+ reviews</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-primary">🛵 Order Online</a>
+        <a href="#menu" class="btn btn-secondary">View Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Our Story</h2>
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="images/storefront.jpg" alt="Mario DiCarlo's Pizza storefront" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" />
+        </div>
+        <div class="about-text">
+          <p>
+            Welcome to <strong>Mario DiCarlo's Pizza</strong> — a Weirton institution serving up
+            the best <strong>Ohio Valley–style pizza</strong> this side of the river.
+          </p>
+          <p>
+            What makes Ohio Valley pizza so special? It's the way the <strong>cheese melts</strong>
+            all the way to the edge, the <strong>irresistibly crunchy crust</strong> that shatters
+            with every bite, and the perfectly tangy sauce that ties it all together.
+          </p>
+          <p>
+            And you can't leave without trying our famous <strong>pepperoni rolls</strong> —
+            pillowy, golden-baked rolls packed with spicy pepperoni, made from a recipe
+            that's been perfected over decades.
+          </p>
+          <div class="about-highlights">
+            <div class="about-highlight">
+              <div class="icon">🧀</div>
+              <div class="label">Melted Cheese</div>
+            </div>
+            <div class="about-highlight">
+              <div class="icon">🥟</div>
+              <div class="label">Pepperoni Rolls</div>
+            </div>
+            <div class="about-highlight">
+              <div class="icon">✨</div>
+              <div class="label">Crunchy Crust</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOCATION & HOURS ===== -->
+  <section id="location">
+    <div class="container">
+      <h2 class="section-title">Location &amp; Hours</h2>
+      <div class="location-grid">
+        <div class="info-card">
+          <h3>📍 Find Us</h3>
+          <p class="address">
+            <a href="https://maps.google.com/?q=203+Three+Springs+Dr+Weirton+WV+26062" target="_blank" rel="noopener">
+              203 Three Springs Dr<br />Weirton, WV 26062
+            </a>
+          </p>
+          <p style="margin-bottom:1.5rem;color:#8a6b58;">
+            Takeout · Delivery
+          </p>
+          <h3>🕐 Hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>11:00 AM – 9:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>11:00 AM – 9:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>11:00 AM – 9:00 PM</td></tr>
+            <tr><td>Thursday</td><td>11:00 AM – 9:00 PM</td></tr>
+            <tr><td>Friday</td><td>11:00 AM – 10:00 PM</td></tr>
+            <tr><td>Saturday</td><td>11:00 AM – 10:00 PM</td></tr>
+            <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+          </table>
+        </div>
+        <div class="map-placeholder">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3053.9178881382754!2d-80.5880!3d40.3190!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88346b8b00000001%3A0x1234567890abcdef!2s203+Three+Springs+Dr%2C+Weirton%2C+WV+26062!5e0!3m2!1sen!2sus!4v1"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map showing Mario DiCarlo's Pizza at 203 Three Springs Dr, Weirton WV"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section id="menu">
+    <div class="container">
+      <h2 class="section-title">Our Menu</h2>
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-category="all">All</button>
+        <button class="menu-tab" data-category="pizza">🍕 Pizza</button>
+        <button class="menu-tab" data-category="rolls">🥟 Pepperoni Rolls</button>
+        <button class="menu-tab" data-category="drinks">🥤 Drinks</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" style="background:#fff;">
+    <div class="container">
+      <h2 class="section-title">Our Place</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+        <div style="border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.1);">
+          <img src="images/pizza.jpg" alt="Mario DiCarlo's fresh pizza" style="width:100%;height:100%;min-height:320px;object-fit:cover;display:block;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section id="reviews">
+    <div class="container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="reviews-summary">
+        <div class="reviews-stars">★★★★★</div>
+        <div class="reviews-rating">4.6</div>
+        <div class="reviews-count">Based on 450+ Google reviews</div>
+      </div>
+      <div class="reviews-carousel">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Best pizza in the Ohio Valley! The crust is perfectly crunchy and the cheese is incredible."</blockquote>
+          <div class="author">— Sarah M.</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Their pepperoni rolls are absolutely addictive. I drive 30 minutes just to get these."</blockquote>
+          <div class="author">— Tom R.</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <blockquote>"A true Weirton classic. Friendly service, fair prices, and pizza that tastes like home."</blockquote>
+          <div class="author">— Jennifer L.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ORDER ONLINE ===== -->
+  <section id="order">
+    <div class="container">
+      <h2 class="section-title">Order Online</h2>
+      <p style="text-align:center;color:#5a3d2f;margin-bottom:2rem;">
+        Build your order below. Select items and quantities, then place your order!
+      </p>
+      <div class="ordering-area">
+        <div class="order-items" id="orderItems">
+          <!-- populated by JS -->
+        </div>
+        <div>
+          <div class="order-summary" id="orderSummary">
+            <h3>🛒 Your Order</h3>
+            <div class="order-summary-items" id="orderSummaryItems">
+              <p class="order-empty">Your cart is empty</p>
+            </div>
+            <div class="order-total-line">
+              <span>Total</span>
+              <span id="orderTotal">$0.00</span>
+            </div>
+            <button class="btn btn-gold" id="placeOrderBtn">Place Order</button>
+            <div class="order-confirmation" id="orderConfirmation">
+              <span class="check">✅</span>
+              <h4>Order Placed!</h4>
+              <p>Your order is being prepared. Thank you for choosing Mario DiCarlo's!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-grid">
+        <div class="info-card contact-info">
+          <p><span class="icon">📍</span> 203 Three Springs Dr, Weirton, WV 26062</p>
+          <p><span class="icon">📞</span> <a href="tel:+13047231922" style="color:#c62828;font-weight:600;">(304) 723-1922</a></p>
+          <p><span class="icon">✉️</span> <a href="mailto:hello@mariodicarlospizza.com" style="color:#c62828;">hello@mariodicarlospizza.com</a></p>
+          <p><span class="icon">🕐</span> Mon–Sat 11AM–10PM · Closed Sunday</p>
+        </div>
+        <div class="info-card" style="text-align:center;display:flex;flex-direction:column;justify-content:center;">
+          <p style="font-size:1.2rem;font-weight:700;color:#8b3a1f;margin-bottom:0.5rem;">Order Now!</p>
+          <p style="color:#5a3d2f;">Takeout or order online —<br />we can't wait to serve you.</p>
+          <a href="#order" class="btn btn-primary" style="margin:1rem auto 0;max-width:240px;">🛵 Order Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="social">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="Yelp">📍</a>
+      </div>
+      <p>&copy; 2025 Mario DiCarlo's Pizza · Weirton, WV</p>
+      <p style="margin-top:0.4rem;font-size:0.8rem;">Authentic Ohio Valley–Style Pizza since day one. 🍕</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== DATA =====
+    const menuItems = [
+      // Pizza
+      { id: 'p1', name: 'Cheese Pizza (12")', desc: 'Classic Ohio Valley–style with melted edge-to-edge cheese', price: 8.00, cat: 'pizza' },
+      { id: 'p2', name: 'Cheese Pizza (16")', desc: 'Large, crunchy-crust cheese pizza — feeds the whole family', price: 10.00, cat: 'pizza' },
+      { id: 'p3', name: 'Pepperoni Pizza (12")', desc: 'Loaded with spicy pepperoni and gooey mozzarella', price: 9.00, cat: 'pizza' },
+      { id: 'p4', name: 'Pepperoni Pizza (16")', desc: 'Large pepperoni — the Ohio Valley way', price: 10.00, cat: 'pizza' },
+      { id: 'p5', name: 'Sausage Pizza (12")', desc: 'Italian sausage crumbles on our signature crust', price: 9.00, cat: 'pizza' },
+      { id: 'p6', name: 'Supreme Pizza (12")', desc: 'Pepperoni, sausage, peppers, onions & olives', price: 10.00, cat: 'pizza' },
+      // Pepperoni Rolls
+      { id: 'r1', name: 'Pepperoni Roll (Single)', desc: 'One golden-baked roll packed with pepperoni', price: 2.50, cat: 'rolls' },
+      { id: 'r2', name: 'Pepperoni Rolls (4-Pack)', desc: 'Four rolls — perfect for sharing (or not!)', price: 8.00, cat: 'rolls' },
+      { id: 'r3', name: 'Pepperoni Roll (6-Pack)', desc: 'Half-dozen of our famous pepperoni rolls', price: 10.00, cat: 'rolls' },
+      { id: 'r4', name: 'Cheese & Pepperoni Roll', desc: 'Pepperoni roll with melted cheese inside', price: 3.00, cat: 'rolls' },
+      // Drinks
+      { id: 'd1', name: 'Canned Soda', desc: 'Coke, Diet Coke, Sprite, or Dr Pepper', price: 1.50, cat: 'drinks' },
+      { id: 'd2', name: 'Bottled Water', desc: 'Refreshing spring water', price: 1.00, cat: 'drinks' },
+      { id: 'd3', name: 'Iced Tea', desc: 'Fresh-brewed, unsweetened or sweet', price: 2.00, cat: 'drinks' },
+    ];
+
+    const reviewsData = [
+      { stars: 5, text: 'Best pizza in the Ohio Valley! The crust is perfectly crunchy and the cheese is incredible.', author: 'Sarah M.' },
+      { stars: 5, text: 'Their pepperoni rolls are absolutely addictive. I drive 30 minutes just to get these.', author: 'Tom R.' },
+      { stars: 4, text: 'A true Weirton classic. Friendly service, fair prices, and pizza that tastes like home.', author: 'Jennifer L.' },
+    ];
+
+    // ===== STATE =====
+    let cart = {};
+    let activeCategory = 'all';
+
+    // ===== RENDER MENU (catalog) =====
+    function renderMenu(category) {
+      const grid = document.getElementById('menuGrid');
+      const filtered = category === 'all'
+        ? menuItems
+        : menuItems.filter(i => i.cat === category);
+      grid.innerHTML = filtered.map(item => `
+        <div class="menu-item" data-cat="${item.cat}">
+          <div class="menu-item-info">
+            <h4>${item.name}</h4>
+            <div class="desc">${item.desc}</div>
+          </div>
+          <div class="menu-item-price">$${item.price.toFixed(2)}</div>
+        </div>
+      `).join('');
+    }
+
+    // ===== RENDER ORDER ITEMS (shoppable list) =====
+    function renderOrderItems() {
+      const container = document.getElementById('orderItems');
+      container.innerHTML = menuItems.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="order-row" data-id="${item.id}">
+            <div class="order-row-info">
+              <h4>${item.name}</h4>
+              <div class="price">$${item.price.toFixed(2)}</div>
+            </div>
+            <div class="order-row-qty">
+              <button class="qty-minus" data-id="${item.id}">−</button>
+              <span class="qty">${qty}</span>
+              <button class="qty-plus" data-id="${item.id}">+</button>
+            </div>
+            <div class="order-row-total">$${(item.price * qty).toFixed(2)}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Attach event listeners
+      container.querySelectorAll('.qty-plus').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.id));
+      });
+      container.querySelectorAll('.qty-minus').forEach(btn => {
+        btn.addEventListener('click', () => removeFromCart(btn.dataset.id));
+      });
+    }
+
+    // ===== CART =====
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateOrder();
+    }
+
+    function removeFromCart(id) {
+      if (cart[id]) {
+        cart[id]--;
+        if (cart[id] <= 0) delete cart[id];
+      }
+      updateOrder();
+    }
+
+    function updateOrder() {
+      renderOrderItems();
+      renderOrderSummary();
+    }
+
+    function renderOrderSummary() {
+      const container = document.getElementById('orderSummaryItems');
+      const totalEl = document.getElementById('orderTotal');
+      const items = Object.keys(cart);
+
+      if (items.length === 0) {
+        container.innerHTML = '<p class="order-empty">Your cart is empty</p>';
+        totalEl.textContent = '$0.00';
+        return;
+      }
+
+      let total = 0;
+      let html = '';
+      items.forEach(id => {
+        const item = menuItems.find(m => m.id === id);
+        if (!item) return;
+        const qty = cart[id];
+        const subtotal = item.price * qty;
+        total += subtotal;
+        html += `<div class="order-summary-item"><span>${qty}× ${item.name}</span><span>$${subtotal.toFixed(2)}</span></div>`;
+      });
+      container.innerHTML = html;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    // ===== PLACE ORDER =====
+    function placeOrder() {
+      const confirmation = document.getElementById('orderConfirmation');
+      const btn = document.getElementById('placeOrderBtn');
+      const items = Object.keys(cart);
+
+      if (items.length === 0) {
+        btn.textContent = 'Your cart is empty';
+        setTimeout(() => { btn.textContent = 'Place Order'; }, 1500);
+        return;
+      }
+
+      confirmation.classList.add('show');
+      btn.disabled = true;
+      btn.style.opacity = '0.6';
+      btn.textContent = 'Order Placed! 🎉';
+
+      // Reset after a few seconds
+      setTimeout(() => {
+        cart = {};
+        updateOrder();
+        confirmation.classList.remove('show');
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.textContent = 'Place Order';
+      }, 4000);
+    }
+
+    // ===== MENU TABS =====
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeCategory = tab.dataset.category;
+        renderMenu(activeCategory);
+      });
+    });
+
+    // ===== NAV TOGGLE =====
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Close nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // ===== PLACE ORDER BUTTON =====
+    document.getElementById('placeOrderBtn').addEventListener('click', placeOrder);
+
+    // ===== INIT =====
+    renderMenu('all');
+    renderOrderItems();
+    renderOrderSummary();
+  </script>
+</body>
+</html>
